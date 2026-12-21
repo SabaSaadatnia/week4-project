@@ -21,4 +21,17 @@ class ExpenseValidatorTest {
 
         assertEquals("The amount must be more than zero.", result.amount)
     }
+
+    @Test
+    fun validate_noParticipants_returnsParticipantsError() {
+        val result = ExpenseValidator.validate(
+            title = "Taxi",
+            amountText = "90000",
+            payerId = sara.id,
+            participantIds = emptySet(),
+            members = listOf(sara)
+        )
+
+        assertEquals("Choose at least one participant.", result.participants)
+    }
 }
