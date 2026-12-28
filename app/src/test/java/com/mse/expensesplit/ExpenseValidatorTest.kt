@@ -34,4 +34,17 @@ class ExpenseValidatorTest {
 
         assertEquals("Choose at least one participant.", result.participants)
     }
+
+    @Test
+    fun validate_blankTitle_returnsTitleError() {
+        val result = ExpenseValidator.validate(
+            title = "   ",
+            amountText = "90000",
+            payerId = sara.id,
+            participantIds = setOf(sara.id),
+            members = listOf(sara)
+        )
+
+        assertEquals("Enter a title.", result.title)
+    }
 }
