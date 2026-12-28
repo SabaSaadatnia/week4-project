@@ -24,6 +24,11 @@ object ExpenseValidator {
         participantIds: Set<String>,
         members: List<Member>
     ): ExpenseErrors {
+        val titleError = if (title.isBlank()) {
+            "Enter a title."
+        } else {
+            null
+        }
         val amount = amountText.toLongOrNull()
         val amountError = if (amount != null && amount <= 0L) {
             "The amount must be more than zero."
@@ -35,6 +40,10 @@ object ExpenseValidator {
         } else {
             null
         }
-        return ExpenseErrors(amount = amountError, participants = participantsError)
+        return ExpenseErrors(
+            title = titleError,
+            amount = amountError,
+            participants = participantsError
+        )
     }
 }
