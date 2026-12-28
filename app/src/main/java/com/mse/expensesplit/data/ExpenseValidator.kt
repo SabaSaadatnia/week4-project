@@ -30,8 +30,9 @@ object ExpenseValidator {
         }
         val amount = amountText.toLongOrNull()
         val amountError = when {
-            amountText.isNotEmpty() && amount == null -> "Enter a whole number of tomans."
-            amount != null && amount <= 0L -> "The amount must be more than zero."
+            amountText.isBlank() -> "Enter an amount."
+            amount == null -> "Enter a whole number of tomans."
+            amount <= 0L -> "The amount must be more than zero."
             else -> null
         }
         val memberIds = members.map { it.id }.toSet()
@@ -40,7 +41,7 @@ object ExpenseValidator {
         } else {
             null
         }
-        val participantsError = if (participantIds.isEmpty()) {
+        val participantsError = if (participantIds.none { it in memberIds }) {
             "Choose at least one participant."
         } else {
             null
