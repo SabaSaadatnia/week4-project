@@ -16,7 +16,6 @@ data class ExpenseErrors(
  */
 object ExpenseValidator {
 
-    @Suppress("UNUSED_PARAMETER")
     fun validate(
         title: String,
         amountText: String,
@@ -35,6 +34,12 @@ object ExpenseValidator {
             amount != null && amount <= 0L -> "The amount must be more than zero."
             else -> null
         }
+        val memberIds = members.map { it.id }.toSet()
+        val payerError = if (payerId == null || payerId !in memberIds) {
+            "Choose who paid."
+        } else {
+            null
+        }
         val participantsError = if (participantIds.isEmpty()) {
             "Choose at least one participant."
         } else {
@@ -43,6 +48,7 @@ object ExpenseValidator {
         return ExpenseErrors(
             title = titleError,
             amount = amountError,
+            payer = payerError,
             participants = participantsError
         )
     }
