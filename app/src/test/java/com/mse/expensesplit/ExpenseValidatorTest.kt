@@ -73,4 +73,30 @@ class ExpenseValidatorTest {
 
         assertEquals("Choose who paid.", result.payer)
     }
+
+    @Test
+    fun validate_emptyAmount_returnsAmountError() {
+        val result = ExpenseValidator.validate(
+            title = "Taxi",
+            amountText = "",
+            payerId = sara.id,
+            participantIds = setOf(sara.id),
+            members = listOf(sara)
+        )
+
+        assertEquals("Enter an amount.", result.amount)
+    }
+
+    @Test
+    fun validate_unknownParticipants_returnsParticipantsError() {
+        val result = ExpenseValidator.validate(
+            title = "Taxi",
+            amountText = "90000",
+            payerId = sara.id,
+            participantIds = setOf("unknown"),
+            members = listOf(sara)
+        )
+
+        assertEquals("Choose at least one participant.", result.participants)
+    }
 }
