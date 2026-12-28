@@ -47,4 +47,17 @@ class ExpenseValidatorTest {
 
         assertEquals("Enter a title.", result.title)
     }
+
+    @Test
+    fun validate_nonNumericAmount_returnsAmountError() {
+        val result = ExpenseValidator.validate(
+            title = "Taxi",
+            amountText = "abc",
+            payerId = sara.id,
+            participantIds = setOf(sara.id),
+            members = listOf(sara)
+        )
+
+        assertEquals("Enter a whole number of tomans.", result.amount)
+    }
 }
